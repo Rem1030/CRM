@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerGrid Flask — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">LedgerGrid</div>
+      <nav class="nav">
+        <a href="/" class="nav-link active">Dashboard</a>
+        <a href="/reports" class="nav-link">Reports &amp; Upload</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace / Overview</div>
+        <a href="/reports" class="btn-primary">Upload Excel Sheet</a>
+      </header>
+
+      <section class="content">
+        <h1>Report Ingestion Summary</h1>
+        <p class="subtitle">Live detection of Excel batches uploaded today, past 7 days, and past 30 days.</p>
+
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label">Reports Put Today</div>
+            <div class="kpi-value" id="today-count">0</div>
+            <div class="kpi-meta" id="today-rows">0 segregated rows</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Past 7 Days</div>
+            <div class="kpi-value" id="week-count">0</div>
+            <div class="kpi-meta" id="week-rows">0 segregated rows</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Past 30 Days</div>
+            <div class="kpi-value" id="month-count">0</div>
+            <div class="kpi-meta" id="month-rows">0 segregated rows</div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <h2>Recent Excel Batches</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>File Name</th>
+                <th>Sheet</th>
+                <th>Rows</th>
+                <th>Columns</th>
+                <th>Uploaded At</th>
+              </tr>
+            </thead>
+            <tbody id="recent-batches-body">
+              <tr><td colspan="5">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

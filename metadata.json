@@ -1,0 +1,6 @@
+{
+  "name": "LedgerGrid Operations",
+  "description": "High-volume Excel work order analytics, revised SLA categorization, pivot summaries, weekly/monthly trend graphs, and PDF/Excel report exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerGrid Flask — Segregated Reports</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">LedgerGrid</div>
+      <nav class="nav">
+        <a href="/" class="nav-link">Dashboard</a>
+        <a href="/reports" class="nav-link active">Reports &amp; Upload</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace / Segregated Reports</div>
+        <label class="btn-primary">
+          Upload Excel Sheet
+          <input type="file" id="excel-upload" accept=".xlsx,.csv" hidden />
+        </label>
+      </header>
+
+      <section class="content">
+        <div id="upload-feedback" class="feedback" hidden></div>
+
+        <div class="toolbar">
+          <select id="batch-select"></select>
+          <input type="search" id="table-search" placeholder="Search segregated rows..." />
+        </div>
+
+        <div class="card table-card">
+          <table id="segregated-table">
+            <thead id="reports-head"></thead>
+            <tbody id="reports-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+</body>
+</html>
